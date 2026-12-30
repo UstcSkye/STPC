@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stpc"
+version = "0.1.0"
+description = "Bi-dimensional data compression for large-scale spatio-temporal forecasting"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<3", "scipy>=1.11,<2", "scikit-learn>=1.4,<2",
+    "torch>=2.5,<3", "threadpoolctl>=3", "psutil>=5.9"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["stpc"]
+
+[tool.setuptools.package-data]
+stpc = ["assets/*.json"]
+
+[tool.ruff]
+line-length = 100
